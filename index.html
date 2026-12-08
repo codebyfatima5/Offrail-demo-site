@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OFFRAIL Drop 01</title>
+<meta name="description" content="OFFRAIL Drop 01. Heavyweight tees and leather jackets for people who never stayed on the line.">
+<link rel="icon" type="image/png" href="web/favicon.png">
+<link rel="apple-touch-icon" href="web/icon-180.png">
+<meta name="theme-color" content="#e3e1e2">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OFFRAIL">
+<meta property="og:title" content="OFFRAIL Drop 01">
+<meta property="og:description" content="Heavyweight tees and leather jackets. Pick one off the rail.">
+<meta property="og:image" content="https://www.webworksoftware.com/concepts/offrail/web/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="site.css?v=1">
+<style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}[hidden]{display:none!important}img{max-width:100%}</style>
+</head>
+<body>
+<script>document.body.dataset.page='rail'</script>
+<header class="top">
+<a href="index.html" class="logo" aria-label="OFFRAIL, back to the rail"></a>
+ <nav class="nav label" aria-label="Main">
+    <a href="rail.html" data-nav="rail">The rail</a>
+    <a href="shop.html" data-nav="shop">Shop</a>
+    <a href="drop-01.html" data-nav="drop">Drop 01</a>
+</nav>
+  <a class="bag-btn label" id="bagbtn" href="bag.html">Bag <span class="n" id="bagcount">0</span></a>
+</header>
+
+<section class="hero">
+  <h1>Off<br><span class="ol">the rail</span><span class="bar" aria-hidden="true"></span></h1>
+  <div class="hero-side">
+    <div class="drop-tag label"><span>No fixed route · Drop</span><span>01</span></div>
+    <p id="intro-hint">The drop moves along the rail by itself. Hover to stop it and turn a piece, click to open one, or drag one down to drop it in your bag.</p>
+  </div>
+</section>
+
+<div class="rail-wrap">
+  <div class="rail-viewport" id="rail">
+    <div class="rail-bar" aria-hidden="true"></div><div class="rail-track" id="track"></div>
+  </div>
+  <button class="rail-edge l" id="edge-l" type="button" aria-label="Move the rail back">←</button>
+  <button class="rail-edge r" id="edge-r" type="button" aria-label="Move the rail on">→</button>
+</div>
+
+<div class="caption" id="caption">
+  <div class="name" id="cap-name"></div>
+  <div class="hint" id="cap-hint"></div>
+  <button class="explore label" id="cap-explore" type="button">Open it ↗</button>
+</div>
+
+<section class="tiles" aria-label="Shop by line">
+  <a class="tile" href="shop.html#tees">
+    <img src="web/tee-nfr-back.webp?v=3" alt="" loading="lazy"><img src="web/tee-crossing-back.webp?v=3" alt="" loading="lazy">
+    <span class="label">4 prints</span><h2>Tees</h2><span class="arrow-go label">Shop tees →</span>
+  </a>
+  <a class="tile" href="shop.html#jackets">
+    <img src="web/jacket-oxblood-back.webp?v=3" alt="" loading="lazy"><img src="web/jacket-varsity-front.webp?v=3" alt="" loading="lazy">
+    <span class="label">3 styles</span><h2>Jackets</h2><span class="arrow-go label">Shop jackets →</span>
+  </a>
+</section>
+
+<footer class="end">
+  <div class="end-rail" aria-hidden="true"></div>
+  <svg class="end-hook" viewBox="0 0 34 52" aria-hidden="true"><path d="M17 50 V24 c0-5 -10-6 -10-14 a10 10 0 0 1 20 0" fill="none" stroke="#f1efef" stroke-width="3.5" stroke-linecap="round"/><circle cx="17" cy="47" r="3" fill="#8e1b20"/></svg>
+  <span class="logo" aria-hidden="true"></span>
+  <h2>Pick one <span class="ol">off the rail</span></h2>
+  <div class="end-actions"><a class="go" href="shop.html">Shop the drop</a><a class="go outline" href="drop-01.html">See the lookbook</a></div>
+  <nav class="foot-links label" aria-label="Footer"><a href="./">The rail</a><a href="shop.html#tees">Tees</a><a href="shop.html#jackets">Jackets</a><a href="drop-01.html">Drop 01</a><a href="bag.html">Bag</a></nav>
+  <small>OFFRAIL is a concept label. Site by <a href="https://www.webworksoftware.com" rel="noopener">WebWork Software</a>.</small>
+</footer>
+
+<div class="bag-zone" id="zone" aria-hidden="true">
+  <div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
+  <div class="lbl label">Drop in bag</div>
+</div>
+
+<div class="sheet" id="sheet" hidden>
+  <div class="sheet-backdrop" data-close></div>
+  <div class="panel" role="dialog" aria-modal="true" aria-labelledby="sheet-name">
+    <div class="panel-top">
+      <span class="pill label" id="sheet-pill" hidden>Pick a size to bag it</span>
+      <span></span>
+      <button class="icon-btn" data-close type="button" aria-label="Close">×</button>
+    </div>
+    <div class="stage" id="stage">
+      <button class="arrow" id="prev" type="button" aria-label="Previous piece">←</button>
+      <img class="zoom" id="zoom" alt="" hidden>
+      <button class="arrow" id="next" type="button" aria-label="Next piece">→</button>
+    </div>
+    <div class="panel-body">
+      <div class="counter label" id="sheet-counter">01 / 07</div>
+      <h2 id="sheet-name"></h2>
+      <p class="sub" id="sheet-sub"></p>
+      <div class="seg label" role="group" aria-label="Side">
+        <button class="seg-btn" data-side="front" type="button">Front</button>
+        <button class="seg-btn" data-side="back" type="button">Back</button>
+      </div>
+      <div class="details" id="details" aria-label="Close-ups"></div>
+      <div class="sizes" id="sizes" role="radiogroup" aria-label="Size"></div>
+      <button class="cta" id="cta" type="button" disabled>Select a size</button>
+      <div class="panel-foot">
+        <span class="price" id="sheet-price"></span>
+        <a class="sheet-link label" id="sheet-link" href="shop.html">Full details →</a>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="data.js?v=1"></script>
+<script src="site.js?v=1"></script>
+<script src="rail.js?v=1"></script>
+
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"dd75a91cf244431ab56365fe6401e174","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body></html>
+
