@@ -104,11 +104,11 @@
     if (i >= 0 && !silent && !reduced.matches) { const sw = hangs[i].querySelector('.swing'); sw.classList.remove('nudge'); void sw.offsetWidth; sw.classList.add('nudge'); }
     frontIdx = i; renderCaption();
   }
-  const hint = () => isTouch() ? 'Tap to open Â· Hold to lift' : 'Click to open Â· Drag down to bag it';
+  const hint = () => isTouch() ? 'Tap to open · Hold to lift' : 'Click to open · Drag down to bag it';
   function renderCaption() {
     if (frontIdx < 0 || g.phase !== 'idle') { caption.classList.remove('is-on'); return; }
     const it = items[itemOf(frontIdx)];
-    capName.textContent = it.name; capHint.textContent = `${it.colour} Â· Â£${it.price} Â· ${hint()}`;
+    capName.textContent = it.name; capHint.textContent = `${it.colour} · £${it.price} · ${hint()}`;
     caption.classList.add('is-on');
   }
   $('#cap-explore').addEventListener('click', () => { if (frontIdx >= 0) openSheet(frontIdx, false); });
