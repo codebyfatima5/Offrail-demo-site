@@ -21,7 +21,7 @@
   function copy() {
     const it = items[idx];
     elN.textContent = pad2(idx + 1); elName.textContent = it.name; elColour.textContent = it.colour;
-    elPrice.textContent = `Â£${it.price}`; elShop.href = OFFRAIL.url(it);
+    elPrice.textContent = `£${it.price}`; elShop.href = OFFRAIL.url(it);
     elShop.setAttribute('aria-label', `Shop the ${OFFRAIL.label(it)}`);
     sides.forEach(b => b.setAttribute('aria-pressed', b.dataset.side === side));
   }
