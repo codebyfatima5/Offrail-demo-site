@@ -66,7 +66,7 @@
   /* size + bag */
   let size = null;
   const cta = $('#pd-cta'), sizes = $('#pd-sizes');
-  const label = () => size ? `Add to bag Â· ${size} Â· Â£${it.price}` : 'Select a size';
+  const label = () => size ? `Add to bag · ${size} · £${it.price}` : 'Select a size';
   sizes.addEventListener('click', e => {
     const b = e.target.closest('.size'); if (!b) return; size = b.dataset.size;
     [...sizes.children].forEach(c => { const on = c === b; c.classList.toggle('is-on', on); c.setAttribute('aria-checked', on); });
@@ -75,8 +75,8 @@
   });
   cta.addEventListener('click', () => {
     if (!size) return;
-    Bag.add(it.slug, size); toast(`Added Â· ${OFFRAIL.label(it)} Â· ${size}`);
+    Bag.add(it.slug, size); toast(`Added · ${OFFRAIL.label(it)} · ${size}`);
     s.om += 120; kick();
-    cta.textContent = 'In your bag âœ“'; setTimeout(() => { cta.textContent = label(); }, 1600);
+    cta.textContent = 'In your bag œ“'; setTimeout(() => { cta.textContent = label(); }, 1600);
   });
 })();
