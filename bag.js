@@ -3,7 +3,7 @@
   const list = document.getElementById('bag-lines'), empty = document.getElementById('bag-empty'), summary = document.getElementById('bag-summary');
   const sub = document.getElementById('bag-sub'), tot = document.getElementById('bag-total'), ship = document.getElementById('bag-ship');
   const FREE_FROM = 75, SHIP = 4.95;
-  const money = n => `Â£${n.toFixed(2)}`;
+  const money = n => `£${n.toFixed(2)}`;
   function render() {
     const lines = Bag.lines().map(l => ({ ...l, it: OFFRAIL.bySlug(l.slug) })).filter(l => l.it);
     empty.hidden = lines.length > 0; summary.hidden = lines.length === 0; list.hidden = lines.length === 0;
@@ -12,9 +12,9 @@
         <a class="line-img" href="${OFFRAIL.url(l.it)}"><img src="${OFFRAIL.img}${l.it.key}-${l.it.rail}.webp?v=${OFFRAIL.v}" alt="" loading="lazy"></a>
         <div class="line-info">
           <a class="line-name" href="${OFFRAIL.url(l.it)}">${l.it.name}</a>
-          <span class="line-meta">${l.it.colour} Â· Size ${l.size}</span>
+          <span class="line-meta">${l.it.colour} · Size ${l.size}</span>
           <div class="qty" role="group" aria-label="Quantity">
-            <button type="button" data-act="dec" data-slug="${l.slug}" data-size="${l.size}" aria-label="One fewer">âˆ’</button>
+            <button type="button" data-act="dec" data-slug="${l.slug}" data-size="${l.size}" aria-label="One fewer">-</button>
             <span>${l.qty}</span>
             <button type="button" data-act="inc" data-slug="${l.slug}" data-size="${l.size}" aria-label="One more">+</button>
           </div>
